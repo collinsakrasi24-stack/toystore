@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightPlay Toys — Quality Toys for Every Child</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy: #1a2744;
+            --navy-light: #2c3d6b;
+            --gold: #e8a020;
+            --gold-light: #f5c050;
+            --cream: #fdf8f0;
+            --warm-gray: #f4f0e8;
+            --text: #1a1a1a;
+            --text-muted: #6b6560;
+            --white: #ffffff;
+            --shadow: 0 4px 24px rgba(26,39,68,0.10);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.3px;
+        }
+        .logo-text span { color: var(--gold-light); }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.82);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--gold-light); }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(26, 39, 68, 0.35), rgba(26, 39, 68, 0.35)), url('teddy-bear.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        /* Centering elements cleanly now that the cards are gone */
+        .hero-content {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            background: rgba(232,160,32,0.18);
+            color: var(--gold-light);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 1.25rem;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 4vw, 3.8rem);
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+        }
+        .hero h1 em { color: var(--gold-light); font-style: normal; }
+        .hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: 18px;
+            margin-bottom: 2rem;
+        }
+        .hero-btns { 
+            display: flex; 
+            gap: 16px; 
+            justify-content: center; 
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover { background: var(--gold-light); }
+        .btn-outline {
+            color: var(--white);
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            border: 1.5px solid rgba(255,255,255,0.5);
+            transition: background 0.2s;
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+        /* TRUST BAR */
+        .trust-bar { background: var(--white); border-bottom: 1px solid #e8e3d8; }
+        .trust-inner { max-width: 1200px; margin: 0 auto; padding: 1.1rem 2rem; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+        .trust-item { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--text-muted); }
+
+        /* CATEGORIES */
+        section { padding: 5rem 2rem; }
+        .section-inner { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--navy); }
+        .section-header p { color: var(--text-muted); margin-top: 0.5rem; }
+        
+        .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+        .cat-card {
+            background: var(--warm-gray);
+            border-radius: var(--radius);
+            padding: 1.8rem 1rem;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            border: 1.5px solid transparent;
+            transition: all 0.2s;
+        }
+        .cat-card:hover { background: var(--navy); border-color: var(--navy); transform: translateY(-4px); box-shadow: var(--shadow); }
+        .cat-card:hover .cat-name { color: var(--white); }
+        .cat-emoji { font-size: 2.6rem; display: block; margin-bottom: 0.8rem; }
+        .cat-name { font-size: 14px; font-weight: 600; color: var(--navy); }
+
+        /* PROMO BANNER */
+        .promo { background: var(--navy); padding: 4rem 2rem; }
+        .promo-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .promo h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--white); }
+        .promo h2 span { color: var(--gold-light); }
+        .promo p { color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; }
+        .promo-offer-box { background: rgba(232,160,32,0.12); border: 1px solid rgba(232,160,32,0.3); border-radius: var(--radius); padding: 1.5rem 2rem; text-align: center; }
+        .promo-discount { font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--gold-light); line-height: 1; }
+        .code-box { background: rgba(255,255,255,0.1); border: 1.5px dashed rgba(255,255,255,0.3); border-radius: 8px; padding: 10px 16px; font-size: 18px; color: var(--white); font-weight: 700; margin-bottom: 1rem; display: inline-block; }
+        .timer { display: flex; gap: 12px; justify-content: center; }
+        .timer-box { background: rgba(255,255,255,0.08); border-radius: 8px; padding: 10px 14px; min-width: 60px; text-align: center; }
+        .timer-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold-light); font-weight: 700; }
+        .timer-lbl { font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+
+        /* AGE GUIDE */
+        .age-guide { background: var(--white); }
+        .age-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .age-card { border-radius: var(--radius); padding: 1.8rem 1.5rem; border: 1.5px solid #e8e3d8; }
+        .age-card:nth-child(1) { background: #fff8ed; }
+        .age-card:nth-child(2) { background: #edf8f3; }
+        .age-range { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--navy); }
+        .age-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 1.5rem; }
+        .age-link { font-size: 13.5px; font-weight: 600; color: var(--navy); text-decoration: none; }
+        .age-link:hover { text-decoration: underline; }
+
+        /* NEWSLETTER */
+        .newsletter { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); text-align: center; padding: 5rem 2rem; }
+        .newsletter h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); }
+        .newsletter p { color: rgba(255,255,255,0.65); margin-bottom: 2rem; }
+        .email-form { display: flex; gap: 10px; max-width: 480px; margin: 0 auto; }
+        .email-input { flex: 1; padding: 14px 18px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: var(--white); }
+        .btn-subscribe { background: var(--gold); color: var(--navy); border: none; padding: 14px 22px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+
+        /* FOOTER */
+        footer { background: #111827; color: rgba(255,255,255,0.7); padding: 3.5rem 2rem 2rem; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; }
+        footer h4 { color: white; margin-bottom: 1rem; font-size: 14px; text-transform: uppercase; }
+        footer ul { list-style: none; }
+        footer ul li { margin-bottom: 0.5rem; }
+        footer ul a { color: rgba(255,255,255,0.5); text-decoration: none; }
+        footer ul a:hover { color: var(--gold-light); }
+
+        @media (max-width: 768px) {
+            .hero-inner, .promo-inner, .footer-inner { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .email-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">🧸</div>
+                <span class="logo-text">Bright<span>Play</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" style="color: var(--gold-light); font-weight:600;">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="age-guide.html">Age Guide</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <span class="hero-tag">✦ Trusted by 50,000+ Families</span>
+                <h1>Toys That <em>Spark</em> Joy & Learning</h1>
+                <p>Premium, safe, and educational toys for children of all ages.</p>
+                <div class="hero-btns">
+                    <a href="shop.html" class="btn-primary">Open Shop Box →</a>
+                    <a href="#age-guide" class="btn-outline">Age Guide</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="trust-bar">
+        <div class="trust-inner">
+            <div class="trust-item">🛡️ Safety Certified</div>
+            <div class="trust-item">🚚 Free Delivery Over $50</div>
+            <div class="trust-item">🌱 Eco Materials</div>
+        </div>
+    </div>
+
+    <section id="categories">
+        <div class="section-inner">
+            <div class="section-header">
+                <h2>Shop by Category</h2>
+                <p>Select a preference to view filtered results in our marketplace.</p>
+            </div>
+            <div class="cat-grid">
+                <a href="shop.html?category=STEM" class="cat-card"><span class="cat-emoji">🏗️</span><div class="cat-name">Building & STEM</div></a>
+                <a href="shop.html?category=Arts" class="cat-card"><span class="cat-emoji">🎨</span><div class="cat-name">Arts & Crafts</div></a>
+                <a href="shop.html?category=Games" class="cat-card"><span class="cat-emoji">🧩</span><div class="cat-name">Puzzles & Games</div></a>
+                <a href="shop.html?category=Outdoor" class="cat-card"><span class="cat-emoji">⚽</span><div class="cat-name">Outdoor & Sports</div></a>
+            </div>
+        </div>
+    </section>
+
+    <div class="promo">
+        <div class="promo-inner">
+            <div>
+                <h2>Summer Sale <span>Is Live!</span></h2>
+                <p>Get exclusive pricing markdown values across our collection.</p>
+                <a href="shop.html" class="btn-primary">Browse Sale Items →</a>
+            </div>
+            <div class="promo-offer-box">
+                <div class="promo-discount">20% OFF</div>
+                <div class="code-box">SUMMER20</div>
+                <div class="timer">
+                    <div class="timer-box"><div class="timer-num" id="days">02</div><div class="timer-lbl">Days</div></div>
+                    <div class="timer-box"><div class="timer-num" id="hours">14</div><div class="timer-lbl">Hrs</div></div>
+                    <div class="timer-box"><div class="timer-num" id="minutes">35</div><div class="timer-lbl">Min</div></div>
+                    <div class="timer-box"><div class="timer-num" id="seconds">50</div><div class="timer-lbl">Sec</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="age-guide" id="age-guide">
+        <div class="section-inner">
+            <div class="section-header">
+                <h2>Shop by Age Guide</h2>
+            </div>
+            <div class="age-grid">
+                <div class="age-card">
+                    <div class="age-range">4-7 Yrs</div>
+                    <div class="age-desc">Early STEM concepts and imaginative custom art sets.</div>
+                    <a href="shop.html?category=STEM" class="age-link">Explore Shop &rarr;</a>
+                </div>
+                <div class="age-card">
+                    <div class="age-range">8+ Yrs</div>
+                    <div class="age-desc">Complex robotics and multiplayer boards.</div>
+                    <a href="shop.html?category=Board Games" class="age-link">Explore Shop &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="section-inner">
+            <h2>Join the Circle</h2>
+            <p>Get drops directly to your inbox.</p>
+            <form class="email-form" onsubmit="alert('Subscribed!'); return false;">
+                <input type="email" class="email-input" placeholder="Enter your email" required>
+                <button type="submit" class="btn-subscribe">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div><h4>BrightPlay</h4><p>Certified safe sustainable materials.</p></div>
+            <div><h4>Shop Links</h4><ul><li><a href="shop.html">All Toys</a></li><li><a href="shop.html?category=STEM">STEM Box</a></li></ul></div>
+            <div><h4>Support</h4><ul><li><a href="#">30-Day Returns</a></li></ul></div>
+        </div>
+    </footer>
+
+    <script>
+        let d=2, h=14, m=35, s=50;
+        setInterval(() => {
+            if(s>0) s--; else { s=59; if(m>0) m--; else { m=59; if(h>0) h--; } }
+            document.getElementById('days').innerText = String(d).padStart(2,'0');
+            document.getElementById('hours').innerText = String(h).padStart(2,'0');
+            document.getElementById('minutes').innerText = String(m).padStart(2,'0');
+            document.getElementById('seconds').innerText = String(s).padStart(2,'0');
+        }, 1000);
+    </script>
+</body>
+</html>
+
+```

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Guide — BrightPlay Toys</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy: #1a2744;
+            --navy-light: #2c3d6b;
+            --gold: #e8a020;
+            --gold-light: #f5c050;
+            --cream: #fdf8f0;
+            --warm-gray: #f4f0e8;
+            --text: #1a1a1a;
+            --text-muted: #6b6560;
+            --white: #ffffff;
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.3px;
+        }
+        .logo-text span { color: var(--gold-light); }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.82);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--gold-light); }
+
+        /* MAIN CONTENT */
+        section { padding: 4rem 2rem; }
+        .section-inner { max-width: 1000px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--navy);
+        }
+        .section-header p { color: var(--text-muted); margin-top: 0.5rem; }
+
+        /* DETAILED AGE TRACKS */
+        .age-track {
+            background: var(--white);
+            border: 1px solid #e8e3d8;
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .age-track:nth-child(even) {
+            background: #fff8ed;
+        }
+        .age-badge-side {
+            text-align: center;
+            border-right: 2px solid #e8e3d8;
+            padding-right: 2rem;
+        }
+        .track-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.1;
+        }
+        .track-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gold);
+            letter-spacing: 0.05em;
+        }
+        .track-details h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        .track-details p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        .milestones {
+            margin-bottom: 1.5rem;
+            list-style-position: inside;
+            color: var(--text);
+            font-size: 14px;
+        }
+        .milestones li { margin-bottom: 0.4rem; }
+        
+        .btn-shop-track {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-shop-track:hover { background: var(--navy-light); }
+
+        /* FOOTER */
+        footer {
+            background: #111827;
+            color: rgba(255,255,255,0.7);
+            padding: 3rem 2rem;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .age-track { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem; }
+            .age-badge-side { border-right: none; border-bottom: 2px solid #e8e3d8; padding-right: 0; padding-bottom: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🧸</div>
+                <span class="logo-text">Bright<span>Play</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="age-guide.html" style="color: var(--gold-light); font-weight:600;">Age Guide</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section>
+        <div class="section-inner">
+            <div class="section-header">
+                <h1>Developmental Age Guide</h1>
+                <p>Discover toys structured precisely around your child's evolving milestones.</p>
+            </div>
+
+            <div class="track-container">
+                <div class="age-track">
+                    <div class="age-badge-side">
+                        <div class="track-num">4-7</div>
+                        <div class="track-label">Years Old</div>
+                    </div>
+                    <div class="track-details">
+                        <h2>Early Discovery & Exploration</h2>
+                        <p>During this stage, cognitive foundations scale quickly. Kids thrive on basic problem solving, tactile sensory outputs, and initial logic structures.</p>
+                        <ul class="milestones">
+                            <li><strong>Focus:</strong> Structural blocks, introduction to fine motor coloring setups.</li>
+                            <li><strong>Benefits:</strong> Spatial reasoning and color harmonization frameworks.</li>
+                        </ul>
+                        <a href="shop.html?category=Arts" class="btn-shop-track">View 4-7 Learning Toys &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="age-track">
+                    <div class="age-badge-side">
+                        <div class="track-num">8+</div>
+                        <div class="track-label">Years Old</div>
+                    </div>
+                    <div class="track-details">
+                        <h2>Advanced Logic & Engineering</h2>
+                        <p>Older children crave challenge, multi-step execution plans, collaborative strategy, and interactive automation tools.</p>
+                        <ul class="milestones">
+                            <li><strong>Focus:</strong> High-piece counts, algorithmic programmable robots, strategic tabletop structures.</li>
+                            <li><strong>Benefits:</strong> Critical logic systems and sustained problem resolution endurance.</li>
+                        </ul>
+                        <a href="shop.html?category=STEM" class="btn-shop-track">View 8+ Advanced Toys &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 BrightPlay Toys Inc. Development Framework Guide.</p>
+    </footer>
+
+</body>
+</html>
